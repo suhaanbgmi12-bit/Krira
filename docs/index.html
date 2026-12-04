@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="overflow-x-clip">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krira | Luxury Bridal Lehengas & Designer Gowns</title>
+    <meta name="description" content="Shop handcrafted Luxury Bridal Lehengas, Festive Lehengas, Designer Gowns, Reception Gowns & Indo-Western Couture at Krira.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            50:  '#FAF8F5',
+                            100: '#F4EFE6',
+                            200: '#E9DFCF',
+                            300: '#D9C8B0',
+                            400: '#C5AE8E',
+                            500: '#AD9270',
+                            600: '#8F7453',
+                            700: '#725A3E',
+                            800: '#56422D',
+                            900: '#3D2E1E',
+                            950: '#261C12'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans:  ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { overflow-x: clip; max-width: 100%; }
+    </style>
+</head>
+<body class="bg-beige-50 text-beige-950 flex flex-col min-h-screen antialiased overflow-x-clip">
+
+    <!-- Announcement Bar -->
+    <div class="bg-beige-950 text-beige-100 text-[11px] sm:text-xs py-2 px-3 sm:px-4 text-center font-medium tracking-wide flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-b border-beige-400/25">
+        <span class="text-beige-300"><i class="fa-solid fa-sparkles"></i></span>
+        <span><strong>COUTURE SEASON SALE:</strong> Use code <strong class="bg-beige-300 text-beige-950 px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold">UTSAV20</strong> for 20% OFF | Free Cash on Delivery Across India</span>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-beige-50/95 backdrop-blur-md border-b border-beige-200 shadow-sm w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <a href="#" class="flex items-center space-x-2.5 sm:space-x-3 group min-w-0">
+                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#56422D] to-[#261C12] flex items-center justify-center shadow-md text-beige-300 shrink-0">
+                        <i class="fa-solid fa-gem text-sm sm:text-lg"></i>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                        <span class="font-serif text-xl sm:text-3xl font-bold tracking-tight text-beige-950 leading-none">KRIRA</span>
+                        <span class="text-[9px] sm:text-[10px] tracking-widest uppercase font-semibold text-beige-600 mt-0.5 truncate">Lehengas &amp; Gowns</span>
+                    </div>
+                </a>
+
+                <div class="hidden lg:flex items-center flex-1 max-w-md mx-8">
+                    <div class="w-full relative">
+                        <input type="text" id="searchInput" placeholder="Search bridal lehengas, reception gowns, silk..." class="w-full pl-10 pr-4 py-2 text-sm bg-beige-100/80 border border-beige-300 rounded-full focus:outline-none focus:ring-2 focus:ring-beige-700 text-beige-950 placeholder:text-beige-500">
+                        <span class="absolute left-3.5 top-2.5 text-beige-500"><i class="fa-solid fa-magnifying-glass text-xs"></i></span>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 sm:space-x-4 shrink-0">
+                    <button onclick="toggleAuthModal()" class="text-xs font-semibold text-beige-900 hover:text-beige-700 hidden sm:inline-block">
+                        Sign In / Register
+                    </button>
+                    <button onclick="toggleCartDrawer()" class="relative flex items-center space-x-2 text-beige-900 hover:text-beige-700 p-1.5 sm:p-2">
+                        <div class="relative">
+                            <i class="fa-solid fa-bag-shopping text-xl sm:text-2xl"></i>
+                            <span id="bagCount" class="absolute -top-1.5 -right-2 bg-beige-800 text-beige-50 border-2 border-beige-50 text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                        </div>
+                        <span class="hidden md:inline font-semibold text-sm">Bag</span>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center justify-center flex-wrap gap-x-7 gap-y-2 py-3 border-t border-beige-200 text-xs font-semibold uppercase tracking-wider text-beige-700">
+                <button onclick="filterCategory('All')" class="cat-btn text-beige-950 font-bold border-b-2 border-beige-800 pb-1" data-cat="All">All Couture</button>
+                <button onclick="filterCategory('Bridal Lehengas')" class="cat-btn hover:text-beige-950 pb-1" data-cat="Bridal Lehengas">Bridal Lehengas</button>
+                <button onclick="filterCategory('Party & Festive Lehengas')" class="cat-btn hover:text-beige-950 pb-1" data-cat="Party & Festive Lehengas">Party &amp; Festive Lehengas</button>
+                <button onclick="filterCategory('Designer Gowns')" class="cat-btn hover:text-beige-950 pb-1" data-cat="Designer Gowns">Designer Gowns</button>
+                <button onclick="filterCategory('Reception Gowns')" class="cat-btn hover:text-beige-950 pb-1" data-cat="Reception Gowns">Reception Gowns</button>
+                <button onclick="filterCategory('Indo-Western Gowns')" class="cat-btn hover:text-beige-950 pb-1" data-cat="Indo-Western Gowns">Indo-Western Gowns</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative bg-gradient-to-br from-[#F6F1E9] via-[#ECE2D2] to-[#E2D4BE] text-beige-950 overflow-hidden py-10 sm:py-16 md:py-20 border-b border-beige-300/70">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-7 min-w-0 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 border border-beige-300 text-beige-800 text-[11px] tracking-wider uppercase font-semibold">
+                        <span>✨ Krira Atelier</span>
+                        <span>•</span>
+                        <span>Bridal Lehengas &amp; Couture Gowns</span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-beige-950">
+                        Elegance Draped in <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#725A3E] via-[#AD9270] to-[#56422D] italic">Timeless Luxury</span> Couture
+                    </h1>
+                    <p class="text-beige-800 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Discover champagne zardozi bridal lehengas, shimmering reception gowns, pastel sangeet silhouettes, and bespoke designer couture handcrafted for unforgettable celebrations.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3 justify-center lg:justify-start">
+                        <a href="#catalog" class="px-6 sm:px-8 py-3.5 rounded-full bg-gradient-to-r from-[#56422D] to-[#261C12] text-beige-50 font-bold text-xs sm:text-sm tracking-wide shadow-lg hover:scale-[1.02] transition-all">
+                            Explore Lehengas &amp; Gowns
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 min-w-0 relative">
+                    <div class="relative mx-auto max-w-sm w-full rounded-2xl overflow-hidden shadow-2xl border-2 border-beige-300 bg-beige-200 group">
+                        <img src="https://img.perniaspopupshop.com/catalog/product/s/e/segc122257_1_1.jpg?impolicy=detailimage" alt="Champagne Pearl-Tassel Bridal Lehenga" class="w-full h-[360px] sm:h-[460px] object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-beige-950/90 via-beige-950/20 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 text-beige-50 space-y-1.5">
+                            <span class="px-2.5 py-0.5 rounded bg-beige-300 text-beige-950 text-[10px] font-bold uppercase">Featured Couture Look</span>
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-white">Ivory &amp; Champagne Bridal Lehenga</h3>
+                            <p class="text-xs text-beige-200">Raw Silk • Pearl Fringe • Scalloped Dupatta</p>
+                            <div class="flex items-center justify-between pt-1.5">
+                                <span class="font-serif text-lg font-bold text-beige-200">₹14,999 <span class="line-through text-xs text-beige-400">₹24,999</span></span>
+                                <button onclick="addToBag(1)" class="text-xs font-bold px-3 py-1 bg-beige-300 text-beige-950 rounded">Add to Bag</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1 w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-8 pb-4 border-b border-beige-200">
+            <div>
+                <span class="text-xs font-bold text-beige-600 uppercase tracking-widest">Bridal &amp; Evening Wardrobe</span>
+                <h2 id="catalogTitle" class="font-serif text-2xl sm:text-3xl font-bold text-beige-950">All Couture</h2>
+            </div>
+            <span id="productCount" class="text-xs font-bold text-beige-600">12 Designs Available</span>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7"></div>
+    </section>
+
+    <!-- Slide-over Cart Drawer -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="toggleCartDrawer()"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-4 sm:pl-8">
+            <div class="w-full max-w-md bg-white shadow-2xl flex flex-col">
+                <div class="p-6 border-b border-beige-200 flex items-center justify-between bg-beige-50">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-bag-shopping text-beige-800 text-lg"></i>
+                        <h2 class="font-serif text-lg font-bold text-beige-950">Your Shopping Bag</h2>
+                    </div>
+                    <button onclick="toggleCartDrawer()" class="text-beige-500 hover:text-beige-950 text-lg">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div id="drawerItemsList" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+                <div class="p-6 border-t border-beige-200 bg-beige-50 space-y-4">
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between text-beige-700">
+                            <span>Subtotal</span>
+                            <span id="drawerSubtotal" class="font-bold text-beige-950">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-beige-700">
+                            <span>Payment Option</span>
+                            <span class="text-emerald-700 font-bold">Cash on Delivery (Free)</span>
+                        </div>
+                        <div class="flex justify-between text-base font-bold text-beige-950 pt-2 border-t border-beige-200">
+                            <span>Total Payable (COD)</span>
+                            <span id="drawerTotal" class="font-serif text-xl font-extrabold">₹0</span>
+                        </div>
+                    </div>
+                    <button onclick="triggerCheckoutModal()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#56422D] to-[#261C12] text-beige-50 font-bold text-sm tracking-wide shadow-lg hover:opacity-95 transition-all">
+                        Proceed to Cash on Delivery
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="flex items-center justify-center min-h-screen px-4 py-8 bg-black/60 backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-beige-200 relative">
+                <button onclick="document.getElementById('checkoutModal').classList.add('hidden')" class="absolute top-4 right-4 text-beige-500 hover:text-beige-950">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="mb-6">
+                    <span class="text-xs font-bold text-beige-600 uppercase">Cash on Delivery Checkout</span>
+                    <h3 class="font-serif text-2xl font-bold text-beige-950">Delivery Information</h3>
+                </div>
+                <form id="instantOrderForm" onsubmit="handlePlaceOrder(event)" class="space-y-4 text-xs">
+                    <div>
+                        <label class="block font-bold text-beige-900 mb-1">Full Name *</label>
+                        <input type="text" id="custName" required placeholder="Ananya Verma" class="w-full px-3 py-2.5 border border-beige-300 bg-beige-50 rounded-lg">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold text-beige-900 mb-1">Mobile Number *</label>
+                            <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="9876543210" class="w-full px-3 py-2.5 border border-beige-300 bg-beige-50 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-beige-900 mb-1">PIN Code *</label>
+                            <input type="text" id="custPin" required pattern="[0-9]{6}" placeholder="110006" class="w-full px-3 py-2.5 border border-beige-300 bg-beige-50 rounded-lg">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-beige-900 mb-1">Email Address</label>
+                        <input type="email" id="custEmail" placeholder="ananya@example.com" class="w-full px-3 py-2.5 border border-beige-300 bg-beige-50 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-beige-900 mb-1">Delivery Address *</label>
+                        <textarea id="custAddress" required rows="2" placeholder="House/Flat No., Street, Landmark, City, State" class="w-full px-3 py-2.5 border border-beige-300 bg-beige-50 rounded-lg"></textarea>
+                    </div>
+                    <div class="p-3.5 bg-beige-100 rounded-xl border border-beige-300 text-beige-900 flex items-center space-x-2">
+                        <i class="fa-solid fa-hand-holding-dollar text-base text-beige-700"></i>
+                        <span><strong>Payment: Cash on Delivery</strong>. Pay upon parcel arrival.</span>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#56422D] to-[#261C12] text-beige-50 font-bold text-sm shadow-lg hover:opacity-95 transition-all">
+                        Confirm Cash on Delivery Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmed Modal -->
+    <div id="confirmedModal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="flex items-center justify-center min-h-screen px-4 bg-black/60 backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center shadow-2xl border border-beige-200">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-4">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-beige-950">Order Placed Successfully!</h3>
+                <p class="text-xs text-beige-600 mt-2">Your Krira couture order has been confirmed.</p>
+                <div class="my-4 p-4 bg-beige-100 rounded-xl font-mono text-xs font-bold text-beige-950" id="confirmedOrderId">KRIRA-ORD-2026-LIVE</div>
+                <p class="text-[11px] text-beige-600 mb-4">Notification dispatched to <strong>singhchandini843@gmail.com</strong>. Keep cash ready at delivery.</p>
+                <button onclick="document.getElementById('confirmedModal').classList.add('hidden')" class="px-6 py-2.5 rounded-xl bg-beige-900 text-beige-50 font-bold text-xs">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="authModal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="flex items-center justify-center min-h-screen px-4 bg-black/60 backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl border border-beige-200 relative">
+                <button onclick="toggleAuthModal()" class="absolute top-4 right-4 text-beige-500 hover:text-beige-950">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="text-center mb-6">
+                    <h3 class="font-serif text-2xl font-bold text-beige-950">Krira Customer Account</h3>
+                    <p class="text-xs text-beige-600 mt-1">Sign in with Firebase Auth or continue as Guest</p>
+                </div>
+                <div class="space-y-4 text-xs">
+                    <input type="email" placeholder="Email Address" class="w-full px-3 py-2.5 border border-beige-300 bg-beige-50 rounded-lg">
+                    <input type="password" placeholder="Password" class="w-full px-3 py-2.5 border border-beige-300 bg-beige-50 rounded-lg">
+                    <button onclick="simulateAuth()" class="w-full py-3 rounded-xl bg-beige-900 text-beige-50 font-bold">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-md z-50 flex flex-col space-y-3 pointer-events-none"></div>
+
+    <footer class="bg-beige-950 text-beige-100 py-10 mt-auto border-t border-beige-400/25 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div class="font-serif text-2xl font-bold text-beige-50 tracking-wider">KRIRA COUTURE</div>
+            <p class="text-beige-300 max-w-md mx-auto">42, Heritage Silk Street, Chandni Chowk, New Delhi, India 110006</p>
+            <p class="text-beige-300/70">© 2026 Krira. Bridal Lehengas &amp; Designer Gowns • Cash on Delivery.</p>
+        </div>
+    </footer>
+
+    <script>
+        const catalog = [
+            { id: 1, name: 'Champagne Pearl-Tassel Bridal Lehenga', category: 'Bridal Lehengas', price: 14999, original_price: 24999, discount: 40, badge: 'Bestseller', fabric: 'Pure Raw Silk & Net', image: 'https://img.perniaspopupshop.com/catalog/product/a/s/ASTC102297_1.jpg?impolicy=detailimage', rating: 5.0 },
+            { id: 2, name: 'Royal Crimson Zardozi Bridal Lehenga', category: 'Bridal Lehengas', price: 18499, original_price: 29999, discount: 38, badge: 'Bridal Couture', fabric: 'Heritage Silk & Tulle Net', image: 'https://images.unsplash.com/photo-1787831537029-f715042b5675?auto=format&fit=crop&w=900&q=80', rating: 4.9 },
+            { id: 3, name: 'Ivory & Antique-Gold Lattice Bridal Lehenga', category: 'Bridal Lehengas', price: 16999, original_price: 27999, discount: 39, badge: 'Royal Bride', fabric: 'Handloom Raw Silk & Organza Veil', image: 'https://img.perniaspopupshop.com/catalog/product/s/e/segc122257_1_1.jpg?impolicy=detailimage', rating: 5.0 },
+            { id: 4, name: 'Wine Burgundy Gold-Leaf Velvet Lehenga', category: 'Party & Festive Lehengas', price: 12999, original_price: 21999, discount: 41, badge: 'Luxury Royal', fabric: 'Micro Velvet & Soft Tulle', image: 'https://images.unsplash.com/photo-1756483488645-5973a1a92e33?auto=format&fit=crop&w=900&q=80', rating: 4.9 },
+            { id: 5, name: 'Warm Sand Pearl-Scallop Couture Lehenga', category: 'Party & Festive Lehengas', price: 13499, original_price: 22999, discount: 41, badge: 'Atelier Pick', fabric: 'Silk Organza & Tulle Net', image: 'https://img.perniaspopupshop.com/catalog/product/v/v/VVVC072311_1.jpg?impolicy=detailimage', rating: 4.9 },
+            { id: 6, name: 'Pistachio Sage Scalloped Sequin Lehenga', category: 'Party & Festive Lehengas', price: 11499, original_price: 18999, discount: 39, badge: 'Mehendi Special', fabric: 'Pure Organza & Crushed Silk', image: 'https://img.perniaspopupshop.com/catalog/product/m/n/MNGN102520_1.jpg?impolicy=detailimage', rating: 4.8 },
+            { id: 7, name: 'Onyx Black Lace & Crystal Designer Gown', category: 'Designer Gowns', price: 10499, original_price: 17999, discount: 42, badge: 'Couture Pick', fabric: 'French Chantilly Lace & Silk', image: 'https://images.unsplash.com/photo-1742749361123-0436892d8da4?auto=format&fit=crop&w=900&q=80', rating: 5.0 },
+            { id: 8, name: 'Blush Pearl-Embellished Cape Designer Gown', category: 'Designer Gowns', price: 17499, original_price: 28999, discount: 40, badge: 'Showstopper', fabric: 'Hand-Embroidered Tulle & Satin Silk', image: 'https://img.perniaspopupshop.com/catalog/product/a/m/AMGT102607_1.jpg?impolicy=detailimage', rating: 5.0 },
+            { id: 9, name: 'Scarlet Crystal-Beaded Halter Evening Gown', category: 'Reception Gowns', price: 11499, original_price: 19999, discount: 43, badge: 'Cocktail Star', fabric: 'Mesh Net & Stretch Crepe', image: 'https://images.unsplash.com/photo-1787036144652-5dc1f65c4d09?auto=format&fit=crop&w=900&q=80', rating: 4.9 },
+            { id: 10, name: 'Champagne Gold Strapless Crystal Reception Gown', category: 'Reception Gowns', price: 15999, original_price: 26999, discount: 41, badge: 'Trending', fabric: 'Beaded Couture Tulle & Silk Satin', image: 'https://img.perniaspopupshop.com/catalog/product/c/h/CH1126130_1.jpg?impolicy=detailimage', rating: 5.0 },
+            { id: 11, name: 'Rose-Blush Embroidered Jacket Indo-Western Gown', category: 'Indo-Western Gowns', price: 12499, original_price: 20999, discount: 40, badge: 'New Arrival', fabric: 'Draped Crepe Silk & Jacquard Skirt', image: 'https://img.perniaspopupshop.com/catalog/product/s/s/SSAC112633_1.jpg?impolicy=detailimage', rating: 4.8 },
+            { id: 12, name: 'Champagne Tiered Tulle Corset Ballgown', category: 'Indo-Western Gowns', price: 16499, original_price: 26999, discount: 39, badge: 'Bridal Reception', fabric: 'Layered Silk Tulle & Satin', image: 'https://img.perniaspopupshop.com/catalog/product/a/m/AMGT102605_1.jpg?impolicy=detailimage', rating: 5.0 }
+        ];
+
+        let cart = [];
+        let activeCategory = 'All';
+
+        function renderProducts(items) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = items.map(p => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-beige-200 flex flex-col justify-between group shadow-sm hover:shadow-xl transition-all min-w-0">
+                    <div class="relative aspect-[3/4] bg-beige-100 overflow-hidden">
+                        <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded text-[10px] font-bold uppercase ${p.badge === 'Bestseller' || p.badge === 'Bridal Couture' || p.badge === 'Luxury Royal' ? 'bg-beige-200 text-beige-950 border border-beige-300' : 'bg-beige-900 text-beige-50'}">
+                            ${p.badge}
+                        </span>
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between min-w-0">
+                        <div class="min-w-0">
+                            <div class="flex items-center justify-between gap-2 text-[11px] text-beige-600 mb-1.5 min-w-0">
+                                <span class="text-beige-700 font-bold uppercase truncate">${p.category}</span>
+                                <span class="truncate text-right">${p.fabric}</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-base text-beige-950 group-hover:text-beige-700 line-clamp-1 mb-2">${p.name}</h3>
+                            <div class="flex items-center space-x-1.5 text-xs mb-3 text-amber-500">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="font-bold text-beige-900">${p.rating}</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-beige-200">
+                            <div class="flex items-baseline justify-between mb-3">
+                                <div>
+                                    <span class="font-serif text-lg font-bold text-beige-950">₹${p.price.toLocaleString('en-IN')}</span>
+                                    <span class="text-xs text-beige-400 line-through ml-1">₹${p.original_price.toLocaleString('en-IN')}</span>
+                                </div>
+                                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${p.discount}% OFF</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="addToBag(${p.id})" class="w-full py-2 px-2 rounded-lg bg-beige-800 hover:bg-beige-950 text-beige-50 text-xs font-semibold flex items-center justify-center space-x-1">
+                                    <i class="fa-solid fa-bag-shopping text-[11px]"></i>
+                                    <span>Add to Bag</span>
+                                </button>
+                                <button onclick="quickBuy(${p.id})" class="w-full py-2 px-2 rounded-lg border border-beige-300 text-beige-900 hover:bg-beige-100 text-xs font-semibold">
+                                    Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('productCount').textContent = `${items.length} Designs Available`;
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.classList.add('text-beige-950', 'font-bold', 'border-b-2', 'border-beige-800');
+                } else {
+                    btn.classList.remove('text-beige-950', 'font-bold', 'border-b-2', 'border-beige-800');
+                }
+            });
+            document.getElementById('catalogTitle').textContent = cat === 'All' ? 'All Couture' : cat;
+            renderProducts(cat === 'All' ? catalog : catalog.filter(p => p.category === cat));
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const filtered = catalog.filter(p =>
+                (activeCategory === 'All' || p.category === activeCategory) &&
+                (p.name.toLowerCase().includes(query) || p.fabric.toLowerCase().includes(query) || p.category.toLowerCase().includes(query))
+            );
+            renderProducts(filtered);
+        });
+
+        function addToBag(id) {
+            const product = catalog.find(p => p.id === id);
+            if (!product) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) existing.qty++;
+            else cart.push({ ...product, qty: 1, size: 'M' });
+            updateCartUI();
+            showToast(`Added "${product.name}" to your bag!`);
+        }
+
+        function quickBuy(id) {
+            addToBag(id);
+            triggerCheckoutModal();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('bagCount').textContent = totalCount;
+
+            const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            document.getElementById('drawerSubtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+            document.getElementById('drawerTotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+
+            const listEl = document.getElementById('drawerItemsList');
+            if (cart.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-10 text-beige-500 text-xs">Your bag is currently empty.</div>`;
+            } else {
+                listEl.innerHTML = cart.map(item => `
+                    <div class="flex items-center space-x-3 p-3 bg-beige-50 rounded-xl border border-beige-200">
+                        <img src="${item.image}" class="w-14 h-16 object-cover rounded-lg border border-beige-200">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-xs text-beige-950 truncate">${item.name}</h4>
+                            <div class="text-[11px] text-beige-600">Size: ${item.size} | Qty: ${item.qty}</div>
+                            <div class="font-bold text-xs text-beige-950 mt-0.5">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-beige-400 hover:text-red-700 text-xs p-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function toggleCartDrawer() {
+            document.getElementById('cartDrawer').classList.toggle('hidden');
+        }
+
+        function triggerCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('Please add a lehenga or gown to your bag first!', 'error');
+                return;
+            }
+            document.getElementById('cartDrawer').classList.add('hidden');
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function handlePlaceOrder(e) {
+            e.preventDefault();
+            document.getElementById('confirmedOrderId').textContent = 'KRIRA-ORD-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('checkoutModal').classList.add('hidden');
+            document.getElementById('confirmedModal').classList.remove('hidden');
+            cart = [];
+            updateCartUI();
+        }
+
+        function toggleAuthModal() {
+            document.getElementById('authModal').classList.toggle('hidden');
+        }
+
+        function simulateAuth() {
+            toggleAuthModal();
+            showToast('Welcome to Krira! Logged in successfully.');
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center px-4 py-3 rounded-xl shadow-xl text-xs font-medium text-[#FAF8F5] ${type === 'success' ? 'bg-[#3D2E1E] border-l-4 border-[#C5AE8E]' : 'bg-red-800'}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-[#D9C8B0]' : 'fa-circle-exclamation'} mr-2"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        renderProducts(catalog);
+        updateCartUI();
+    </script>
+</body>
+</html>

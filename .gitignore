@@ -1,0 +1,23 @@
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# PHP & Server logs
+*.log
+error_log
+.phpunit.result.cache
+
+# Local environment / Secret API keys
+.env
+.env.local
+config/resend_key.txt
+*resend_key.txt
+config/web3forms_key.txt
+*web3forms_key.txt

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: krira-store
+    env: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: WEB3FORMS_ACCESS_KEY
+        sync: false
+      - key: APP_ENV
+        value: production
+

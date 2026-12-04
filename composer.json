@@ -1,0 +1,13 @@
+{
+    "name": "krira/couture-php",
+    "description": "Krira - Luxury Bridal Lehengas & Designer Gowns E-Commerce Store with Google Cloud Firestore & Web3Forms Email Automation",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    },
+    "authors": [
+        {
+            "name": "Krira Couture"
+        }
+    ]
+}

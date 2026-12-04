@@ -1,0 +1,18 @@
+# Krira Apache Server Configuration & Security Rules
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Block direct web access to internal directories, keys, databases, and manifests
+    RewriteRule ^(?:config|data|includes|api)(?:/|$) - [F,L,NC]
+    RewriteRule ^\.(?!well-known) - [F,L]
+    RewriteRule ^(?:Dockerfile|render\.yaml|vercel\.json|composer\.json)$ - [F,L,NC]
+</IfModule>
+
+# Disable directory browsing
+Options -Indexes
+
+# UTF-8 Encoding default
+AddDefaultCharset UTF-8
+
